@@ -1,5 +1,7 @@
 # OpenHands loopback health check
 
+[Contributing](CONTRIBUTING.md) · [Security and privacy](SECURITY.md) · [Source history](https://github.com/fruscai/openhands-integration/commits/work/)
+
 A small standalone Python health-check utility for an **existing** authorized OpenHands-compatible local HTTP ingress. This repository does not install or launch OpenHands or connect to a model.
 
 ## Quick start
@@ -32,12 +34,16 @@ The utility sends fixed GETs to `127.0.0.1` on `/canvas`, `/server_info` and `/a
 
 The check does not authenticate a service, prove model availability, or exercise real automation. No downloadable app or live receiver is supplied in this checkout.
 
-## Contributing
+## Interpreting the three results
 
-Exercise response handling in `test_health.py` before using a running service. Report the status code and expected exit behavior. Keep authorization headers and response bodies out of public reports.
+[health.py](health.py) opens a separate connection for each route. The keys `canvas`, `agent` and `automation` correspond to `/canvas`, `/server_info` and `/api/automation/health`. [test_health.py](test_health.py) supplies local responses.
 
-From the repository root, run the following check in a POSIX shell.
+Run `python3 -B -m unittest test_health` without a running service. For a live check, use only an authorized local ingress. Exit 0 means all three responses were HTTP 200. Exit 1 means at least one check failed. An invalid port produces exit 2.
 
-```sh
-python3 -B -m unittest test_health
-```
+**Troubleshooting.** A numeric status means the server responded. A redirect is reported as received. A null status means there was no usable HTTP response. Check the listening port and protocol before diagnosing an individual route.
+
+## Source status
+
+**December 26, 2026.** All three local tests passed, including the redirect and invalid port cases. No running OpenHands deployment was required.
+
+No GitHub release was published as of this check. Use the source history above to identify the revision you tested.
