@@ -31,3 +31,13 @@ The utility sends fixed GETs to `127.0.0.1` on `/canvas`, `/server_info` and `/a
 - `test_health.py`: isolated fixture-based tests.
 
 The check does not authenticate a service, prove model availability, or exercise real automation. No downloadable app or live receiver is supplied in this checkout.
+
+## Contributing
+
+Exercise response handling in `test_health.py` before using a running service. Report the status code and expected exit behavior. Keep authorization headers and response bodies out of public reports.
+
+From the repository root, run the following check in a POSIX shell.
+
+```sh
+python3 -B -m unittest test_health
+```
